@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "KFGQPC Hafs";
+  src: url("/fonts/UthmanicHafs.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --bg: #f6efe0;
+  --bg-elev: #efe5d0;
+  --card: #fffdf7;
+  --card-alt: #f9f3e6;
+  --ink: #102a24;
+  --muted: #586c65;
+  --line: #dfd2b8;
+  --brand: #0e6f5a;
+  --brand-ink: #fffaf0;
+  --gold: #b88422;
+  --gold-soft: #f5e5bd;
+  --lapis: #2558b8;
+  --turquoise: #0d9488;
+  --amber: #d97706;
+  --rose: #c93855;
+  --soft: #eee4cf;
+}
+
+.dark {
+  --bg: #071318;
+  --bg-elev: #0b1c23;
+  --card: #0f232b;
+  --card-alt: #132c35;
+  --ink: #f5efe2;
+  --muted: #93aba8;
+  --line: #1f3d47;
+  --brand: #14967a;
+  --brand-ink: #041713;
+  --gold: #e5b857;
+  --gold-soft: #3a2d10;
+  --lapis: #60a5fa;
+  --turquoise: #2dd4bf;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --soft: #15313b;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-card: var(--card);
+  --color-card-alt: var(--card-alt);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-lapis: var(--lapis);
+  --color-turquoise: var(--turquoise);
+  --color-amber: var(--amber);
+  --color-rose: var(--rose);
+  --color-soft: var(--soft);
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--bg-elev);
+}
+
+body {
+  background:
+    radial-gradient(ellipse 90% 55% at 85% -10%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 10% 10%, color-mix(in srgb, var(--lapis) 14%, transparent), transparent 55%),
+    radial-gradient(ellipse 65% 45% at 50% 105%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 60%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Tajawal", system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Custom Studio Scrollbars */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: var(--bg-elev);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold), var(--brand));
+  border-radius: 999px;
+  border: 2px solid var(--bg-elev);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--amber), var(--turquoise));
+}
+
+h1, h2, h3, .display {
+  font-family: "El Messiri", "Tajawal", sans-serif;
+}
+.quran {
+  font-family: "KFGQPC Hafs", "Amiri Quran", "Amiri", serif;
+  line-height: 2.15;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-card px-3.5 text-sm font-medium text-ink transition-all duration-150 hover:border-gold hover:bg-card-alt active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply border-transparent text-brand-ink shadow-md hover:brightness-110;
+    background: linear-gradient(135deg, var(--brand) 0%, color-mix(in srgb, var(--turquoise) 75%, var(--brand)) 100%);
+  }
+  .btn-gold {
+    @apply cursor-pointer border-gold/70 text-sm font-bold transition-all duration-150 hover:brightness-110 active:scale-[0.98] disabled:opacity-40;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--amber) 100%);
+    color: #161105;
+  }
+  .btn-lapis {
+    @apply cursor-pointer border-lapis/50 text-sm font-semibold text-white transition-all duration-150 hover:brightness-110 active:scale-[0.98] disabled:opacity-40;
+    background: linear-gradient(135deg, #1d4ed8 0%, #0d9488 100%);
+  }
+  .btn-sm {
+    @apply min-h-8 rounded-lg px-2.5 text-xs;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-card shadow-sm;
+  }
+  .card-glow {
+    @apply rounded-2xl border border-gold/35 bg-card shadow-lg;
+    box-shadow: 0 10px 35px -15px color-mix(in srgb, var(--gold) 22%, transparent);
+  }
+  .input {
+    @apply min-h-10 w-full rounded-xl border border-line bg-bg-elev px-3 text-sm text-ink outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20;
+  }
+  .chip {
+    @apply inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-bg-elev/70 px-3 py-1.5 text-xs font-medium text-ink transition-all hover:border-gold hover:bg-card-alt;
+  }
+  .chip-on {
+    @apply border-gold bg-brand font-bold text-white shadow-sm;
+    background: linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--lapis) 35%, var(--brand)));
+  }
+  .label {
+    @apply mb-1.5 flex items-center justify-between text-xs font-bold text-muted;
+  }
+  .badge-gold {
+    @apply inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold/15 px-2.5 py-0.5 text-[11px] font-bold text-gold;
+  }
+  .badge-turquoise {
+    @apply inline-flex items-center gap-1 rounded-full border border-turquoise/40 bg-turquoise/15 px-2.5 py-0.5 text-[11px] font-bold text-turquoise;
+  }
+  .badge-lapis {
+    @apply inline-flex items-center gap-1 rounded-full border border-lapis/40 bg-lapis/15 px-2.5 py-0.5 text-[11px] font-bold text-lapis;
+  }
+  .badge-rose {
+    @apply inline-flex items-center gap-1 rounded-full border border-rose/40 bg-rose/15 px-2.5 py-0.5 text-[11px] font-bold text-rose;
+  }
+}
+
+/* Styled Range Sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 55%, var(--line)), color-mix(in srgb, var(--gold) 55%, var(--line)));
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--gold);
+  border: 2px solid var(--card);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--gold);
+  border: 2px solid var(--card);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+input[type="color"] {
+  width: 100%;
+  height: 2.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--card);
+  padding: 3px;
+  cursor: pointer;
+}
+
+.pattern {
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--gold) 26%, transparent) 1px, transparent 0),
+    radial-gradient(circle at 12px 12px, color-mix(in srgb, var(--turquoise) 14%, transparent) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.islamic-grid-bg {
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--gold) 8%, transparent) 25%, transparent 25%),
+    linear-gradient(225deg, color-mix(in srgb, var(--brand) 8%, transparent) 25%, transparent 25%),
+    linear-gradient(45deg, color-mix(in srgb, var(--lapis) 6%, transparent) 25%, transparent 25%),
+    linear-gradient(315deg, color-mix(in srgb, var(--turquoise) 6%, transparent) 25%, transparent 25%);
+  background-size: 36px 36px;
+}
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* تصميم هادئ: لون واحد، بلا تدرجات أو توهج */
+:root { --bg:#f7f8f6; --bg-elev:#f0f3f1; --card:#fff; --card-alt:#f3f7f5; --ink:#17211d; --muted:#5b6862; --line:#dde3df; --brand:#1d6b52; --brand-ink:#fff; --gold:#1d6b52; --soft:#e9eeeb; --lapis:#1d6b52; --turquoise:#1d6b52; --amber:#1d6b52; }
+.dark { --bg:#121614; --bg-elev:#171c1a; --card:#1c2220; --card-alt:#232a27; --ink:#eef2f0; --muted:#9daaa4; --line:#303935; --brand:#5cbf9b; --brand-ink:#0d1a15; --gold:#5cbf9b; --soft:#252d29; --lapis:#5cbf9b; --turquoise:#5cbf9b; --amber:#5cbf9b; }
+body, .islamic-grid-bg, .pattern { background: var(--bg); }
+.btn-primary, .btn-gold, .btn-lapis, .chip-on { background: var(--brand); color: var(--brand-ink); }
+.card, .card-glow { border-color: var(--line); box-shadow: none; border-radius: 0.75rem; }
+input[type="range"] { background: var(--line); }
+*::-webkit-scrollbar-thumb { background: var(--line); }
